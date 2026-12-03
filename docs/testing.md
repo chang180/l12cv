@@ -5,7 +5,7 @@
 - PHP 8.4 or newer, Node.js 22.12+ (or supported Node 20.19+), Composer and npm.
 - `composer install` installs the locked PHP dependencies and generates TCPDF 7 font assets when necessary. The font generator uses Composer/network access. `composer pdf:fonts` can retry the step.
 - `npm ci` and `npm run build` install and compile locked frontend dependencies. The Markdown editor is bundled locally; no unversioned CDN is required. The temporary DOMPurify override must be re-evaluated when replacing the deprecated Toast UI Editor.
-- For Herd Pro MySQL, use `herd services:create mysql` if a service is not installed, `herd site:services database <service>`, `herd db:create l12cv`, and `herd db:use l12cv` as applicable. Preserve or migrate an existing database before switching; credentials and service selection are local `.env` settings. Run `php artisan migrate` against the intended application database. Automated tests always use SQLite in-memory.
+- For Herd Pro MySQL, use `herd services:create mysql` if a service is not installed, `herd site:services database <service>`, `herd db:create l12cv`, and `herd db:use l12cv` as applicable. Preserve or migrate an existing database before switching; credentials and service selection are local `.env` settings. Run `php artisan migrate` against the intended application database. Automated tests always use SQLite in-memory. PHPUnit sets a 512 MB memory limit per worker so PDF font loading behaves consistently across platforms. Configure an adequate PHP memory limit for the application runtime as well.
 
 ## Testing
 
