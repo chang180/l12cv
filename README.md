@@ -35,15 +35,15 @@ L13CV 是一個以 Laravel、Livewire、Volt 和 Flux UI 建立的個人履歷�
 - Laravel Socialite
 - Laravel Sanctum
 - Livewire 4、Volt、Flux UI
-- Tailwind CSS 4、Alpine.js、Vite
-- Pest 4、PHPUnit 12
-- TCPDF
+- Tailwind CSS 4、Alpine.js、Vite 8
+- Pest 5、PHPUnit 13、Pest TIA
+- TCPDF 7
 
 ## 本地開發
 
 ```bash
 composer install
-npm install
+npm ci
 cp .env.example .env
 php artisan key:generate
 php artisan migrate
@@ -63,6 +63,10 @@ npm run dev
 ```
 
 若使用 Laravel Herd，本機網址為 `https://l12cv.test`。
+
+## Testing
+
+See [local development and testing](docs/testing.md) for the Herd setup, optional coverage drivers, TIA baseline and full-regression gates.
 
 ## Google OAuth
 
@@ -85,7 +89,7 @@ GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
 composer validate
 php artisan --version
 php artisan route:list
-php artisan test
+composer test:full
 npm run build
 ```
 

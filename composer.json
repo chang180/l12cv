@@ -15,7 +15,7 @@
         "livewire/flux": "^2.0",
         "livewire/volt": "^1.6.7",
         "phpoffice/phpword": "^1.4",
-        "tecnickcom/tcpdf": "^6.10"
+        "tecnickcom/tcpdf": "^7.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -25,10 +25,10 @@
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "pestphp/pest": "^4.0",
-        "pestphp/pest-plugin-drift": "^4.0",
-        "pestphp/pest-plugin-laravel": "^4.0",
-        "phpunit/phpunit": "^12.0"
+        "pestphp/pest": "^5.0",
+        "pestphp/pest-plugin-drift": "^5.0",
+        "pestphp/pest-plugin-laravel": "^5.0",
+        "phpunit/phpunit": "^13.0"
     },
     "autoload": {
         "psr-4": {
@@ -43,11 +43,32 @@
         }
     },
     "scripts": {
+        "test": "@test:full",
+        "test:full": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/test.php full"
+        ],
+        "test:fast": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/test.php fast"
+        ],
+        "test:baseline": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/test.php baseline"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
         ],
+        "pdf:fonts": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/ensure-pdf-fonts.php"
+        ],
+        "post-install-cmd": [
+            "@pdf:fonts"
+        ],
         "post-update-cmd": [
+            "@pdf:fonts",
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "post-root-package-install": [

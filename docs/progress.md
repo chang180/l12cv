@@ -45,6 +45,12 @@
 
 ## 日誌
 
+### 2026-12-04
+
+- Refresh Composer and npm dependencies; Laravel 13.45, Pest 5.3.7, Boost 2.11.1, Vite 8, TCPDF 7. Generate required PDF fonts during Composer install/update, bundle the Markdown editor locally, and remove obsolete npm dependencies. Composer and npm audits report no known vulnerabilities.
+- Windows full regression: 63 passed, 289 assertions, six workers. Xdebug and PCOV each build separate local TIA graphs. TIA remains opt-in; full regression is required for integration/release. See `docs/testing.md`.
+- Synchronize seven agents through Boost and maintain the shared testing rule in `.ai/rules/testing.md`. Machine-specific Herd MCP configuration, database settings, coverage extensions and caches remain local.
+
 ### 2026-06-07
 
 - **履歷顯示與列印改進**（`.ai-dev/resume-improvements/`）— 已 commit：

@@ -43,7 +43,7 @@ class ResumePdfController extends Controller
         $pdf->AddPage();
 
         // 設定字體 - 使用支援中文的字體
-        $pdf->SetFont('stsongstdlight', '', 12);
+        $pdf->SetFont('cid0ct', '', 12);
 
         // 生成履歷內容
         $this->generateResumeContent($pdf, $resume);
@@ -70,15 +70,15 @@ class ResumePdfController extends Controller
         $titleAlign = $theme['align'];
 
         // 標題區域
-        $pdf->SetFont('stsongstdlight', 'B', 24);
+        $pdf->SetFont('cid0ct', 'B', 24);
         $pdf->SetTextColor(...$primary);
         $pdf->Cell(0, 15, $user->name ?? '未知', 0, 1, $titleAlign);
 
-        $pdf->SetFont('stsongstdlight', '', 16);
+        $pdf->SetFont('cid0ct', '', 16);
         $pdf->SetTextColor(0, 0, 0);
         $pdf->Cell(0, 10, $resume->title, 0, 1, $titleAlign);
 
-        $pdf->SetFont('stsongstdlight', '', 9);
+        $pdf->SetFont('cid0ct', '', 9);
         $pdf->SetTextColor(120, 120, 120);
         $pdf->Cell(0, 6, '模板：'.$template['name'], 0, 1, $titleAlign);
 
@@ -86,22 +86,22 @@ class ResumePdfController extends Controller
 
         // 個人簡介
         if ($resume->summary) {
-            $pdf->SetFont('stsongstdlight', 'B', 14);
+            $pdf->SetFont('cid0ct', 'B', 14);
             $pdf->SetTextColor(...$primary);
             $pdf->Cell(0, 8, '個人簡介', 0, 1);
 
-            $pdf->SetFont('stsongstdlight', '', 12);
+            $pdf->SetFont('cid0ct', '', 12);
             $pdf->SetTextColor(0, 0, 0);
             $pdf->MultiCell(0, 6, $resume->summary, 0, 'L');
             $pdf->Ln(5);
         }
 
         // 統計資訊
-        $pdf->SetFont('stsongstdlight', 'B', 14);
+        $pdf->SetFont('cid0ct', 'B', 14);
         $pdf->SetTextColor(...$primary);
         $pdf->Cell(0, 8, '基本資訊', 0, 1);
 
-        $pdf->SetFont('stsongstdlight', '', 12);
+        $pdf->SetFont('cid0ct', '', 12);
         $pdf->SetTextColor(0, 0, 0);
         $educationCount = count($resume->education ?? []);
         $experienceCount = count($resume->experience ?? []);
@@ -113,22 +113,22 @@ class ResumePdfController extends Controller
         $pdf->Ln(5);
 
         if (! empty($resume->skills)) {
-            $pdf->SetFont('stsongstdlight', 'B', 14);
+            $pdf->SetFont('cid0ct', 'B', 14);
             $pdf->SetTextColor(...$primary);
             $pdf->Cell(0, 8, '技能標籤', 0, 1);
 
-            $pdf->SetFont('stsongstdlight', '', 11);
+            $pdf->SetFont('cid0ct', '', 11);
             $pdf->SetTextColor(0, 0, 0);
             $pdf->MultiCell(0, 6, implode('、', $resume->skills), 0, 'L');
             $pdf->Ln(5);
         }
 
         if (! empty($resume->languages)) {
-            $pdf->SetFont('stsongstdlight', 'B', 14);
+            $pdf->SetFont('cid0ct', 'B', 14);
             $pdf->SetTextColor(...$primary);
             $pdf->Cell(0, 8, '語言能力', 0, 1);
 
-            $pdf->SetFont('stsongstdlight', '', 11);
+            $pdf->SetFont('cid0ct', '', 11);
             $pdf->SetTextColor(0, 0, 0);
             foreach ($resume->languages as $language) {
                 $name = $language['name'] ?? '';
@@ -142,7 +142,7 @@ class ResumePdfController extends Controller
         }
 
         if (! empty($resume->certifications)) {
-            $pdf->SetFont('stsongstdlight', 'B', 14);
+            $pdf->SetFont('cid0ct', 'B', 14);
             $pdf->SetTextColor(...$primary);
             $pdf->Cell(0, 8, '證照和認證', 0, 1);
 
@@ -153,7 +153,7 @@ class ResumePdfController extends Controller
                     continue;
                 }
 
-                $pdf->SetFont('stsongstdlight', 'B', 11);
+                $pdf->SetFont('cid0ct', 'B', 11);
                 $pdf->SetTextColor(0, 0, 0);
                 $pdf->Cell(0, 6, $name, 0, 1);
 
@@ -164,7 +164,7 @@ class ResumePdfController extends Controller
                 ]);
 
                 if ($details !== []) {
-                    $pdf->SetFont('stsongstdlight', '', 10);
+                    $pdf->SetFont('cid0ct', '', 10);
                     $pdf->SetTextColor(100, 100, 100);
                     $pdf->MultiCell(0, 5, implode(' · ', $details), 0, 'L');
                 }
@@ -184,7 +184,7 @@ class ResumePdfController extends Controller
 
         // 頁尾
         $pdf->SetY(-20);
-        $pdf->SetFont('stsongstdlight', '', 8);
+        $pdf->SetFont('cid0ct', '', 8);
         $pdf->SetTextColor(150, 150, 150);
         $pdf->Cell(0, 5, '此履歷由 L13CV 履歷平台生成於 '.now()->format('Y年m月d日'), 0, 1, 'C');
     }
@@ -200,12 +200,12 @@ class ResumePdfController extends Controller
             return;
         }
 
-        $pdf->SetFont('stsongstdlight', 'B', 14);
+        $pdf->SetFont('cid0ct', 'B', 14);
         $pdf->SetTextColor(...$primary);
         $pdf->Cell(0, 8, '專案經驗', 0, 1);
 
         foreach ($projects as $project) {
-            $pdf->SetFont('stsongstdlight', 'B', 12);
+            $pdf->SetFont('cid0ct', 'B', 12);
             $pdf->SetTextColor(0, 0, 0);
             $pdf->Cell(0, 6, $project->title, 0, 1);
 
@@ -215,13 +215,13 @@ class ResumePdfController extends Controller
             ]);
 
             if ($details !== []) {
-                $pdf->SetFont('stsongstdlight', '', 10);
+                $pdf->SetFont('cid0ct', '', 10);
                 $pdf->SetTextColor(100, 100, 100);
                 $pdf->MultiCell(0, 5, implode(' · ', $details), 0, 'L');
             }
 
             if (! empty($project->description)) {
-                $pdf->SetFont('stsongstdlight', '', 10);
+                $pdf->SetFont('cid0ct', '', 10);
                 $pdf->SetTextColor(0, 0, 0);
                 $pdf->MultiCell(0, 5, $project->description, 0, 'L');
             }
@@ -238,18 +238,18 @@ class ResumePdfController extends Controller
     private function writeEducation(TCPDF $pdf, Resume $resume, array $primary): void
     {
         if (! empty($resume->education)) {
-            $pdf->SetFont('stsongstdlight', 'B', 14);
+            $pdf->SetFont('cid0ct', 'B', 14);
             $pdf->SetTextColor(...$primary);
             $pdf->Cell(0, 8, '學歷背景', 0, 1);
 
-            $pdf->SetFont('stsongstdlight', '', 12);
+            $pdf->SetFont('cid0ct', '', 12);
             $pdf->SetTextColor(0, 0, 0);
 
             foreach ($resume->education as $edu) {
-                $pdf->SetFont('stsongstdlight', 'B', 12);
+                $pdf->SetFont('cid0ct', 'B', 12);
                 $pdf->Cell(0, 6, $edu['school'], 0, 1);
 
-                $pdf->SetFont('stsongstdlight', '', 10);
+                $pdf->SetFont('cid0ct', '', 10);
                 $pdf->SetTextColor(...$primary);
                 $pdf->Cell(0, 5, $edu['degree'].' · '.$edu['field'], 0, 1);
 
@@ -273,18 +273,18 @@ class ResumePdfController extends Controller
     private function writeExperience(TCPDF $pdf, Resume $resume, array $primary, array $secondary): void
     {
         if (! empty($resume->experience)) {
-            $pdf->SetFont('stsongstdlight', 'B', 14);
+            $pdf->SetFont('cid0ct', 'B', 14);
             $pdf->SetTextColor(...$primary);
             $pdf->Cell(0, 8, '工作經驗', 0, 1);
 
-            $pdf->SetFont('stsongstdlight', '', 12);
+            $pdf->SetFont('cid0ct', '', 12);
             $pdf->SetTextColor(0, 0, 0);
 
             foreach ($resume->experience as $exp) {
-                $pdf->SetFont('stsongstdlight', 'B', 12);
+                $pdf->SetFont('cid0ct', 'B', 12);
                 $pdf->Cell(0, 6, $exp['position'], 0, 1);
 
-                $pdf->SetFont('stsongstdlight', '', 10);
+                $pdf->SetFont('cid0ct', '', 10);
                 $pdf->SetTextColor(...$primary);
                 $pdf->Cell(0, 5, $exp['company'], 0, 1);
 

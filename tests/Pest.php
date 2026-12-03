@@ -1,6 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Blade;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,8 +14,8 @@ use Illuminate\Support\Facades\Blade;
 |
 */
 
-pest()->extend(Tests\TestCase::class)
-    ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+pest()->extend(TestCase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -56,3 +57,17 @@ function something()
 | Register Flux components for testing environment
 |
 */
+
+// Keep the default suite complete; TIA is explicitly requested by the test runner.
+$coverageDriver = extension_loaded('pcov') && (bool) ini_get('pcov.enabled') ? 'pcov' : 'xdebug';
+pest()->tia()
+    ->defaultBranch('main')
+    ->directory('.pest/tia/'.$coverageDriver)
+    ->watch([
+        'routes/**/*.php' => 'tests',
+        'database/factories/**/*.php' => 'tests',
+        'database/seeders/**/*.php' => 'tests',
+        'resources/js/**/*' => 'tests',
+        'resources/css/**/*' => 'tests',
+        'package-lock.json' => 'tests',
+    ]);
